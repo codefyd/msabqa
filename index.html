@@ -1,4 +1,5 @@
 
+
 <!-- بسم الله الرحمن الرحيم -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -7,18 +8,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>مسابقة المربعات التفاعلية</title>
 
-<!-- الخطوط -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
-
 <!-- المكتبات: CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
 <style>
+@font-face{
+  font-family:"Foda";
+  src:url("./foda.ttf") format("truetype");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+
 /* ========================================================================
-   نظام التصميم — هوية "شتوية تراثية"
-   أزرق ليلي عميق + ذهبي دافئ. خطوط عربية قوية للعرض على الشاشات الكبيرة.
+   نظام التصميم
+   أزرق ليلي عميق + ذهبي دافئ، ومقاسات مناسبة للشاشات الكبيرة.
    ======================================================================== */
 :root{
   /* الوضع النهاري */
@@ -49,8 +53,8 @@
   --radius-sm: 12px;
   --radius-lg: 26px;
 
-  --font-display: "Reem Kufi", "Cairo", system-ui;
-  --font-body: "Cairo", system-ui, "Segoe UI", Arial;
+  --font-display: "Foda", system-ui, "Segoe UI", Arial;
+  --font-body: "Foda", system-ui, "Segoe UI", Arial;
 
   --dur: .28s;
 }
@@ -102,7 +106,7 @@ body{
 ::-webkit-scrollbar-track{ background:transparent; }
 
 /* ====================== أدوات عامة ====================== */
-.container{ width:min(1240px, 94vw); margin-inline:auto; }
+.container{ width:min(1760px, 95vw); margin-inline:auto; }
 .hidden{ display:none !important; }
 .text-muted{ color:var(--ink-faint); }
 .mono-num{ font-variant-numeric: tabular-nums; }
@@ -231,16 +235,35 @@ main{ padding: 1.5rem 0 4rem; }
 .section-gap{ margin-top:1.25rem; }
 
 /* شبكة الإعداد */
-.setup-grid{ display:grid; grid-template-columns: 1.1fr 1fr; gap:1.25rem; }
+.setup-grid{
+  width:min(1500px, 100%);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  align-items:stretch;
+  gap:1.25rem;
+}
+.setup-grid > .panel{
+  min-width:0;
+  overflow:hidden;
+}
 @media (max-width: 900px){ .setup-grid{ grid-template-columns:1fr; } }
 
 .panel-head{
   display:flex; align-items:center; gap:.6rem;
+  min-height:76px;
   padding:1rem 1.25rem; border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg, var(--surface-2), var(--surface));
 }
-.panel-head h2{ font-family:var(--font-display); font-size:1.05rem; margin:0; font-weight:700; }
+.panel-head > div{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:.15rem;
+}
+.panel-head h2{ font-family:var(--font-display); font-size:1.2rem; line-height:1.25; margin:0; font-weight:700; }
 .panel-head .eyebrow{
-  font-size:.68rem; letter-spacing:1.5px; color:var(--gold);
+  font-size:.76rem; line-height:1.2; letter-spacing:1px; color:var(--gold);
   font-weight:800; text-transform:uppercase;
 }
 .panel-body{ padding:1.25rem; }
@@ -322,6 +345,8 @@ main{ padding: 1.5rem 0 4rem; }
     linear-gradient(180deg, var(--surface-2), var(--surface));
   border:1px solid var(--line);
   overflow:auto;
+  display:flex;
+  justify-content:center;
 }
 .board{
   display:grid;
@@ -558,6 +583,36 @@ main{ padding: 1.5rem 0 4rem; }
 .rank-badge{ display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; font-weight:800; font-size:.85rem; background:var(--surface-2); border:1px solid var(--line); }
 .rank-1{ background:linear-gradient(135deg,var(--gold-soft),var(--gold)); color:#3a2c08; border-color:transparent; }
 
+/* ====================== شاشات التلفزيون ====================== */
+@media (min-width: 1200px) and (min-height: 700px){
+  html{ font-size:17px; }
+  main{ padding:1.25rem 0 2rem; }
+  #setupSection{
+    min-height:calc(100vh - 100px);
+    display:grid;
+    align-items:center;
+  }
+  .setup-grid{ gap:1.5rem; }
+  .panel-body{ padding:1.35rem 1.5rem; }
+  .form-row, .form-row-3{ gap:1.1rem; }
+  .input, select.input{ min-height:48px; }
+  .chip{ padding:.55rem 1.1rem; }
+  .team-card-setup{ padding:.9rem 1rem; }
+  .board{ width:min(100%, calc(100vh - 250px)); }
+}
+
+@media (min-width: 1700px) and (min-height: 900px){
+  html{ font-size:18px; }
+  .topbar-inner{ padding:1rem 0; }
+  .brand-mark{ width:50px; height:50px; }
+  .brand-title{ font-size:1.45rem; }
+  .setup-grid{ width:min(1560px, 100%); gap:1.75rem; }
+  .panel-head{ min-height:84px; padding:1.1rem 1.5rem; }
+  .panel-head h2{ font-size:1.35rem; }
+  .panel-body{ padding:1.5rem 1.65rem; }
+  .status-line{ font-size:.95rem; }
+}
+
 /* حركة مخفّضة */
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
@@ -582,7 +637,6 @@ main{ padding: 1.5rem 0 4rem; }
       </div>
       <div style="min-width:0">
         <h1 class="brand-title">مسابقة المربعات</h1>
-        <div class="brand-sub">رحلة العايد الشتوية</div>
       </div>
     </div>
 
@@ -815,7 +869,7 @@ main{ padding: 1.5rem 0 4rem; }
   <div class="curtain curtain-left"></div>
   <div class="curtain curtain-right"></div>
   <div class="start-title-wrap">
-    <div class="start-title">رحلة العايد الشتوية</div>
+    <div class="start-title">مسابقة المربعات</div>
     <div class="start-sub">
       <span class="count-pill" id="countdownPill">٣</span>
       <span id="countdownText">استعدوا!</span>
@@ -1065,12 +1119,7 @@ async function loadQuestions(){
     availableDifficulties = [...new Set(parsed.map(q => q.difficulty).filter(Boolean))];
     activeDifficulties = new Set(availableDifficulties);
 
-    // إحصائية موجزة
-    const perCat = {};
-    boardCategories.forEach(c => perCat[c] = parsed.filter(q=>q.section===c).length);
-    const catSummary = boardCategories.map(c => `${c}: ${toArabicDigits(perCat[c])}`).join(" · ");
-
-    setStatus(`تم تحميل ${toArabicDigits(parsed.length)} سؤال — ${catSummary}`, "ok");
+    setStatus("تم تحميل الأسئلة", "ok");
 
     renderStartDifficultyPicker();
     $("#btnStart").disabled = false;
@@ -1979,7 +2028,7 @@ function endGame(){
     title: "نتيجة المسابقة",
     html: `
       <div id="resultCapture" style="padding:1rem;background:var(--surface);border-radius:16px">
-        <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:.3rem">رحلة العايد الشتوية</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:.3rem">مسابقة المربعات</div>
         <div style="margin:1rem 0">${winnerHtml}</div>
         <table class="result-table">
           <thead><tr><th>الترتيب</th><th>الفريق</th><th>النقاط</th><th>البونص</th></tr></thead>
